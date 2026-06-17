@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time Weather Dashboard built with Asynchronous JavaScript">
+    <title>Aero | Modern Weather Dashboard</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container" id="app-container">
+        <!-- Glassmorphic Card -->
+        <main class="weather-card">
+            <header>
+                <form id="search-form" class="search-box">
+                    <input type="text" id="city-input" placeholder="Enter city name..." autocomplete="off" required>
+                    <button type="submit" aria-label="Search">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </form>
+            </header>
+
+            <div id="error-container" class="error-message hidden"></div>
+
+            <div id="weather-content" class="weather-content hidden">
+                <div class="main-info">
+                    <h1 id="city-name" class="city-name">--</h1>
+                    <div class="temp-wrapper">
+                        <span id="temperature" class="temperature">--</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <div class="weather-desc">
+                        <span id="weather-icon" class="icon">--</span>
+                        <span id="weather-text" class="text">--</span>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <div class="metric-details">
+                            <span class="metric-label">Feels Like</span>
+                            <span id="feels-like" class="metric-value">--°C</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                        </div>
+                        <div class="metric-details">
+                            <span class="metric-label">Humidity</span>
+                            <span id="humidity" class="metric-value">--%</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+                        </div>
+                        <div class="metric-details">
+                            <span class="metric-label">Wind Speed</span>
+                            <span id="wind-speed" class="metric-value">-- km/h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="loading-state" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p>Fetching forecast...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
